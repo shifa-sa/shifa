@@ -2932,8 +2932,16 @@
         <option>خدمات الشركات</option>
         <option>باقة التحاليل الشاملة</option><option>باقة الفيتامينات</option><option>باقة الزيارة المنزلية</option>
       </select>
-      <label for="pg-date" style="display:block;font-weight:700;margin:14px 0 4px">التاريخ المفضل</label>
-      <input id="pg-date" type="date" required style="width:100%;padding:12px 14px;border:1.5px solid #dfe9e6;border-radius:12px;font-size:16px;font-family:inherit">
+      <label style="display:block;font-weight:700;margin:14px 0 4px">تاريخ الموعد المفضل</label>
+      <div style="display:flex;gap:10px" dir="rtl">
+        <div style="flex:1"><label for="pg-day" style="display:block;font-size:14px;font-weight:700;margin-bottom:4px">اليوم</label>
+        <select id="pg-day" required style="width:100%;padding:12px 10px;border:1.5px solid #dfe9e6;border-radius:12px;font-size:16px;font-family:inherit;background:#fff"><option value="">اليوم</option><option value="01">1</option><option value="02">2</option><option value="03">3</option><option value="04">4</option><option value="05">5</option><option value="06">6</option><option value="07">7</option><option value="08">8</option><option value="09">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option></select></div>
+        <div style="flex:1.4"><label for="pg-month" style="display:block;font-size:14px;font-weight:700;margin-bottom:4px">الشهر</label>
+        <select id="pg-month" required style="width:100%;padding:12px 10px;border:1.5px solid #dfe9e6;border-radius:12px;font-size:16px;font-family:inherit;background:#fff"><option value="">الشهر</option><option value="01">1 - يناير</option><option value="02">2 - فبراير</option><option value="03">3 - مارس</option><option value="04">4 - أبريل</option><option value="05">5 - مايو</option><option value="06">6 - يونيو</option><option value="07">7 - يوليو</option><option value="08">8 - أغسطس</option><option value="09">9 - سبتمبر</option><option value="10">10 - أكتوبر</option><option value="11">11 - نوفمبر</option><option value="12">12 - ديسمبر</option></select></div>
+        <div style="flex:1"><label for="pg-year" style="display:block;font-size:14px;font-weight:700;margin-bottom:4px">السنة</label>
+        <select id="pg-year" required style="width:100%;padding:12px 10px;border:1.5px solid #dfe9e6;border-radius:12px;font-size:16px;font-family:inherit;background:#fff"><option value="">السنة</option><option value="2026">2026</option><option value="2027">2027</option><option value="2028">2028</option></select></div>
+      </div>
+      <input id="pg-date" type="hidden">
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 4px">
         <span style="border:1.5px solid #dfe9e6;border-radius:10px;padding:5px 16px;font-weight:700;background:#fff">Visa</span>
         <span style="border:1.5px solid #dfe9e6;border-radius:10px;padding:5px 16px;font-weight:700;background:#fff">Mastercard</span>
@@ -3027,7 +3035,7 @@ document.getElementById('pg-booking').addEventListener('submit', function(e){
                     <ul class="rh-fcontact">
                                                     <li></li>
                                                                             <li><a href="#paymegate-booking" target="_blank" rel="noopener"><i class="bi bi-calendar-check"></i> الحجز الإلكتروني</a></li>
-                                                                            <li><a href="mailto:shifa.sa39@gmail.com"><i class="bi bi-envelope"></i> <span class="__cf_email__" data-cfemail="6e070008012e1c0f060f060b0f021a06400d0103401d0f">[email&#160;protected]</span></a></li>
+                                                                            <li><a href="mailto:shifa.sa39@gmail.com"><i class="bi bi-envelope"></i> <span dir="ltr">shifa.sa39@gmail.com</span></a></li>
                                                                             <li><span><i class="bi bi-geo-alt"></i> حي الرمال — الشيخ جابر الأحمد الصباح — الرياض 13256 — المملكة العربية السعودية</span></li>
                                             </ul>
                                             <div class="rh-social">
@@ -3054,10 +3062,7 @@ document.getElementById('pg-booking').addEventListener('submit', function(e){
             </div>
         </div>
 
-        <div class="whatsapp-flat">
-            
-            
-        </div>
+        
     </footer>
 
 
@@ -3234,6 +3239,20 @@ document.getElementById('pg-booking').addEventListener('submit', function(e){
     </script>
 
 
+<script>
+(function(){
+  var d=document.getElementById('pg-day'),m=document.getElementById('pg-month'),
+      y=document.getElementById('pg-year'),h=document.getElementById('pg-date');
+  if(!d||!m||!y||!h)return;
+  function sync(){h.value=(d.value&&m.value&&y.value)?(y.value+'-'+m.value+'-'+d.value):'';}
+  [d,m,y].forEach(function(s){s.addEventListener('change',sync);});
+  var f=document.getElementById('pg-booking');
+  if(f)f.addEventListener('submit',function(e){
+    sync();
+    if(!h.value){e.preventDefault();e.stopImmediatePropagation();alert('من فضلك اختر تاريخ الموعد: اليوم والشهر والسنة.');}
+  },true);
+})();
+</script>
 </body>
 
 </html>
