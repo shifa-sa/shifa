@@ -7187,10 +7187,23 @@
       <label for="pg-service" style="display:block;font-weight:700;margin:14px 0 4px">الخدمة</label>
       <select id="pg-service" required style="width:100%;padding:12px 14px;border:1.5px solid #dfe9e6;border-radius:12px;font-size:16px;font-family:inherit;background:#fff">
         <option value="">اختر الخدمة…</option>
-        <option>كشف عيادة</option><option>الفيتامينات الوريدية</option><option>التمريض المنزلي</option>
-        <option>العلاج الطبيعي</option><option>تحاليل مخبرية منزلية</option><option>زيارة طبيب للمنزل</option>
-        <option>خدمات الشركات</option>
-        <option>باقة التحاليل الشاملة</option><option>باقة الفيتامينات</option><option>باقة الزيارة المنزلية</option>
+        <option value="كشف العمالة لإصدار الكارت الصحي">كشف العمالة لإصدار الكارت الصحي — 250 ريال</option>
+        <option value="جلسة ليزر جسم كامل + رتوش">جلسة ليزر جسم كامل + رتوش — 196 ريال</option>
+        <option value="3 جلسات ليزر جسم كامل + رتوش">3 جلسات ليزر جسم كامل + رتوش — 596 ريال</option>
+        <option value="5 جلسات ليزر جسم كامل + رتوش">5 جلسات ليزر جسم كامل + رتوش — 896 ريال</option>
+        <option value="3 جلسات ليزر ميني بودي + رتوش">3 جلسات ليزر ميني بودي + رتوش — 496 ريال</option>
+        <option value="5 جلسات ليزر ميني بودي + رتوش">5 جلسات ليزر ميني بودي + رتوش — 696 ريال</option>
+        <option value="جلسة ليزر تشقير (حواجب + وجه + رتوش)">جلسة ليزر تشقير (حواجب + وجه + رتوش) — 96 ريال</option>
+        <option value="تنظيف بشرة هيدروفيشال + ماسك النضارة">تنظيف بشرة هيدروفيشال + ماسك النضارة — 196 ريال</option>
+        <option value="تنظيف بشرة هيدروفيشال + ديرما بن + ميزوثيرابي">تنظيف بشرة هيدروفيشال + ديرما بن + ميزوثيرابي — 396 ريال</option>
+        <option value="تنظيف الجير + تلميع + كشف الطبيب">تنظيف الجير + تلميع + كشف الطبيب — 96 ريال</option>
+        <option value="تبييض أسنان بالليزر">تبييض أسنان بالليزر — 496 ريال</option>
+        <option value="باقة الفحص الشامل">باقة الفحص الشامل — 496 ريال</option>
+        <option value="باقة الأمراض المنقولة جنسيًا">باقة الأمراض المنقولة جنسيًا — 596 ريال</option>
+        <option value="باقة الشعر">باقة الشعر — 396 ريال</option>
+        <option value="باقة السكري">باقة السكري — 196 ريال</option>
+        <option value="كشف عام للطفل + تحليل صورة دم كاملة CBC">كشف عام للطفل + تحليل صورة دم كاملة CBC — 96 ريال</option>
+        <option value="باقة سلامة الطفل">باقة سلامة الطفل — 296 ريال</option>
       </select>
       <label style="display:block;font-weight:700;margin:14px 0 4px">تاريخ الموعد المفضل</label>
       <div style="display:flex;gap:10px" dir="rtl">
@@ -7206,7 +7219,7 @@
         <span style="border:1.5px solid #dfe9e6;border-radius:10px;padding:5px 16px;font-weight:700;background:#fff">Visa</span>
         <span style="border:1.5px solid #dfe9e6;border-radius:10px;padding:5px 16px;font-weight:700;background:#fff">Mastercard</span>
       </div>
-      <p style="color:#6b7280;margin:0 0 12px">الدفع بالبطاقة عبر بوابة PayMeGate الآمنة.</p>
+      <p style="color:#6b7280;margin:0 0 12px">الدفع يتم بما يعادل السعر بالدولار الأمريكي، ومتاح بفيزا وماستركارد وApple Pay وGoogle Pay. وسعر كشف العمالة لإصدار الكارت الصحي شامل الضريبة ولا يشمل رسوم منصة بلدي (60 ريال يدفعها العميل بنفسه).</p>
       <button type="submit" style="width:100%;background:#00c19a;color:#fff;border:0;border-radius:50px;padding:13px 28px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit">تأكيد الحجز والانتقال للدفع</button>
       <div id="pg-result" role="status" style="display:none;margin-top:16px;background:#e4fdf6;border:1px solid #c9f1e6;border-radius:14px;padding:14px 16px"></div>
     </form>
@@ -7215,22 +7228,29 @@
 <script>
 // روابط دفع PayMeGate: أنشئ رابطًا من لوحة التحكم لكل خدمة/باقة والصقه هنا بين علامتي التنصيص.
 var PAYMEGATE_LINKS = {
-  "كشف عيادة": "",
-  "الفيتامينات الوريدية": "",
-  "التمريض المنزلي": "",
-  "العلاج الطبيعي": "",
-  "تحاليل مخبرية منزلية": "",
-  "زيارة طبيب للمنزل": "",
-  "خدمات الشركات": "",
-  "باقة التحاليل الشاملة": "",
-  "باقة الفيتامينات": "",
-  "باقة الزيارة المنزلية": ""
+  "كشف العمالة لإصدار الكارت الصحي": "https://www.paymegate.com/checkout/f04b418f-243d-465d-8a1b-08f47f33322d",
+  "جلسة ليزر جسم كامل + رتوش": "https://www.paymegate.com/checkout/00e8a99f-aa6d-4992-baba-93ca8f2eb092",
+  "3 جلسات ليزر جسم كامل + رتوش": "https://www.paymegate.com/checkout/1374d70d-62e3-4103-9396-4b7cb05f3b13",
+  "5 جلسات ليزر جسم كامل + رتوش": "https://www.paymegate.com/checkout/acae19b9-1fb6-49db-a602-8e296983f1b6",
+  "3 جلسات ليزر ميني بودي + رتوش": "https://www.paymegate.com/checkout/3f410228-d209-44a5-b67b-2d304a90015b",
+  "5 جلسات ليزر ميني بودي + رتوش": "https://www.paymegate.com/checkout/838e9779-0051-408a-aa26-d49202a03268",
+  "جلسة ليزر تشقير (حواجب + وجه + رتوش)": "https://www.paymegate.com/checkout/7db12990-7395-46ac-be60-b2b2c213963b",
+  "تنظيف بشرة هيدروفيشال + ماسك النضارة": "https://www.paymegate.com/checkout/593eb986-4960-4c05-9801-66452a838e59",
+  "تنظيف بشرة هيدروفيشال + ديرما بن + ميزوثيرابي": "https://www.paymegate.com/checkout/cc5d11e7-46bc-458b-b8fe-f8ed1892c7e8",
+  "تنظيف الجير + تلميع + كشف الطبيب": "https://www.paymegate.com/checkout/1c041b3c-5fd1-4219-92e1-5642c77b487d",
+  "تبييض أسنان بالليزر": "https://www.paymegate.com/checkout/3f738393-30a6-40f4-a215-e262b3173a26",
+  "باقة الفحص الشامل": "https://www.paymegate.com/checkout/dd4c298c-9cf2-4cf0-922e-146f6256e41d",
+  "باقة الأمراض المنقولة جنسيًا": "https://www.paymegate.com/checkout/899a3b62-c188-4384-8dbb-23581b43b6d0",
+  "باقة الشعر": "https://www.paymegate.com/checkout/c78d04e8-2f4d-46fa-b2a1-c83635c49a48",
+  "باقة السكري": "https://www.paymegate.com/checkout/dfdef131-bb67-4ab2-8171-f6f042900be5",
+  "كشف عام للطفل + تحليل صورة دم كاملة CBC": "https://www.paymegate.com/checkout/4fe86d17-6532-4d7c-a7c6-f0d3aac5adc7",
+  "باقة سلامة الطفل": "https://www.paymegate.com/checkout/8d2a278f-12a8-4694-bb4a-086427c6d3a9"
 };
 document.getElementById('pg-booking').addEventListener('submit', function(e){
   e.preventDefault();
   var service = document.getElementById('pg-service').value;
   var link = PAYMEGATE_LINKS[service];
-  if (link) { window.location.href = link; return; }
+  if (link) { var nm=document.getElementById('pg-name').value; window.location.href = link + (nm ? '?fullName=' + encodeURIComponent(nm) : ''); return; }
   var r = document.getElementById('pg-result');
   r.style.display = 'block';
   r.textContent = 'شكرًا ' + document.getElementById('pg-name').value + ' — تم استلام طلب حجز «' + service + '» بتاريخ ' + document.getElementById('pg-date').value + '. رابط دفع PayMeGate لهذه الخدمة لم يُضف بعد، وسيتوفر الدفع بالبطاقة قريبًا.';
