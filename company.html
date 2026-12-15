@@ -2726,7 +2726,7 @@
                                                 <span class="ico"><i class="bi bi-person-heart"></i></span>
                                                 <span>ممرضة زيارة منزلية</span>
                                             </a>
-                                                                                    <a class="rh-mega-item" href="index.html#paymegate-booking">
+                                                                                    <a class="rh-mega-item" href="#paymegate-booking">
                                                 <span class="ico"><i class="bi bi-house-heart"></i></span>
                                                 <span>زيارة طبيب للمنزل</span>
                                             </a>
@@ -2801,7 +2801,7 @@
                                                                     <li><a href="home-care.html">الفيتامينات الوريدية</a></li>
                                                                     <li><a href="home-care.html">المختبر</a></li>
                                                                     <li><a href="home-care.html">ممرضة زيارة منزلية</a></li>
-                                                                    <li><a href="index.html#paymegate-booking">زيارة طبيب للمنزل</a></li>
+                                                                    <li><a href="#paymegate-booking">زيارة طبيب للمنزل</a></li>
                                                                     <li><a href="home-care.html">جلسات علاج طبيعي منزلي بالرياض</a></li>
                                                             </ul>
                                             </li>
@@ -2869,7 +2869,7 @@
               </p>
               <button class="btn-main">
                 <a class="text-white text-decoration-none"
-   href="index.html#paymegate-booking">
+   href="#paymegate-booking">
     اطلب الآن
 </a>
                   
@@ -3207,7 +3207,7 @@
 
             <div class="d-flex justify-content-center gap-3 mt-4 flex-wrap">
 
-                <a href="index.html#paymegate-booking" class="btn btn-white">
+                <a href="#paymegate-booking" class="btn btn-white">
                      الحجز الإلكتروني</a>
                 
                 <a href="mailto:shifa.sa39@gmail.com" class="btn btn-white">
@@ -3217,7 +3217,124 @@
     </div>
 </section>
     </div>
-    <footer class="rh-footer">
+    <style>
+.pg-wrap{max-width:860px;margin:auto}
+.pg-cat{font-weight:800;color:#00785f;font-size:19px;margin:22px 0 10px;padding:6px 12px;border-radius:10px;transition:background .3s}
+.pg-cat.pg-cat-hl{background:#e4fdf6;box-shadow:inset 0 0 0 1.5px #00c19a}
+.pg-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:380px){.pg-grid{grid-template-columns:1fr}}
+.pg-card{background:#fff;border:1.5px solid #c9f1e6;border-radius:16px;padding:14px;text-align:right;cursor:pointer;font-family:inherit;color:#1f2937;width:100%;transition:border-color .2s,background .2s,transform .15s}
+.pg-card:hover{border-color:#00c19a;transform:translateY(-2px)}
+.pg-card.pg-selected{border-color:#00c19a;background:#e4fdf6;box-shadow:0 4px 14px rgba(0,193,154,.18)}
+.pg-card-name{font-size:15px;font-weight:700;line-height:1.6}
+.pg-card-price{color:#009e81;font-weight:800;font-size:17px;margin-top:6px}
+.pg-fields{display:none;background:#fff;border:2px solid #00c19a;border-radius:18px;padding:22px;margin-top:22px;box-shadow:0 6px 22px rgba(31,41,55,.06)}
+.pg-fields.pg-show{display:block}
+.pg-sel-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid #eef4f2;padding-bottom:12px}
+.pg-sel-name{font-weight:800;font-size:17px}
+.pg-sel-price{color:#009e81;font-weight:800;font-size:18px}
+.pg-label{display:block;font-weight:700;margin:14px 0 4px}
+.pg-input{width:100%;box-sizing:border-box;padding:12px 14px;border:1.5px solid #dfe9e6;border-radius:12px;font-size:16px;font-family:inherit;background:#fff}
+.pg-date-row{display:flex;gap:10px}
+.pg-submit{width:100%;background:#00c19a;color:#fff;border:0;border-radius:50px;padding:14px 28px;font-size:17px;font-weight:800;cursor:pointer;font-family:inherit;margin-top:6px}
+.pg-submit:hover{background:#009e81}
+.pg-note{color:#6b7280;margin:0 0 12px;font-size:14px;line-height:1.8}
+.pg-hint{text-align:center;color:#6b7280;margin-top:16px;font-size:15px}
+</style>
+<section id="paymegate-booking" dir="rtl" style="font-family:'Tajawal',Tahoma,Arial,sans-serif;background:#f5fdfb;padding:60px 20px">
+<div class="pg-wrap">
+<div style="text-align:center;margin-bottom:8px">
+      <span style="display:inline-block;background:#e4fdf6;color:#00785f;border-radius:50px;padding:3px 16px;font-weight:700;font-size:14px">حجز موعد</span>
+      <h2 style="font-size:32px;margin:10px 0 6px;color:#1f2937">احجز فحص العمالة لشركتك</h2>
+      <p style="color:#6b7280;margin-top:0">اختر الفحص المناسب، ثم أكمل البيانات وانتقل لصفحة الدفع الآمنة لتأكيد الحجز.</p>
+    </div>
+<form id="pg-booking" novalidate>
+<div class="pg-cat" id="pg-cat-company" data-pg-cat="company">خدمات الشركات</div>
+<div class="pg-grid">
+<button type="button" class="pg-card" data-pg-service="كشف العمالة لإصدار الكارت الصحي" data-pg-price="250" data-pg-link="https://paymegate.com/checkout/f04b418f-243d-465d-8a1b-08f47f33322d" aria-pressed="false"><div class="pg-card-name">كشف العمالة لإصدار الكارت الصحي</div><div class="pg-card-price">250 ريال</div></button>
+<button type="button" class="pg-card" data-pg-service="فحص العمالة الوافدة لإصدار الإقامة" data-pg-price="200" data-pg-link="https://paymegate.com/checkout/f36cc3b4-926a-4960-8e2f-92442f96ffd8" aria-pressed="false"><div class="pg-card-name">فحص العمالة الوافدة لإصدار الإقامة</div><div class="pg-card-price">200 ريال</div></button>
+<button type="button" class="pg-card" data-pg-service="باقة الفحص الشامل" data-pg-price="496" data-pg-link="https://paymegate.com/checkout/dd4c298c-9cf2-4cf0-922e-146f6256e41d" aria-pressed="false"><div class="pg-card-name">باقة الفحص الشامل</div><div class="pg-card-price">496 ريال</div></button>
+</div>
+<p class="pg-hint" id="pg-hint">اختر خدمة من البطاقات بالأعلى لإكمال الحجز</p>
+<div class="pg-fields" id="pg-fields">
+      <div class="pg-sel-row"><span class="pg-sel-name" id="pg-sel-name"></span><span class="pg-sel-price" id="pg-sel-price"></span></div>
+      <label class="pg-label" for="pg-name">الاسم الكامل</label>
+      <input class="pg-input" id="pg-name" required autocomplete="name" placeholder="اكتب اسمك الكامل">
+      <label class="pg-label" for="pg-phone">رقم الجوال</label>
+      <input class="pg-input" id="pg-phone" required inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx">
+      <label class="pg-label">تاريخ الموعد المفضل</label>
+      <div class="pg-date-row">
+        <div style="flex:1"><label class="pg-label" for="pg-day" style="font-size:14px;margin-top:0">اليوم</label>
+        <select class="pg-input" id="pg-day" required><option value="">اليوم</option><option value="01">1</option><option value="02">2</option><option value="03">3</option><option value="04">4</option><option value="05">5</option><option value="06">6</option><option value="07">7</option><option value="08">8</option><option value="09">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option></select></div>
+        <div style="flex:1.4"><label class="pg-label" for="pg-month" style="font-size:14px;margin-top:0">الشهر</label>
+        <select class="pg-input" id="pg-month" required><option value="">الشهر</option><option value="01">1 - يناير</option><option value="02">2 - فبراير</option><option value="03">3 - مارس</option><option value="04">4 - أبريل</option><option value="05">5 - مايو</option><option value="06">6 - يونيو</option><option value="07">7 - يوليو</option><option value="08">8 - أغسطس</option><option value="09">9 - سبتمبر</option><option value="10">10 - أكتوبر</option><option value="11">11 - نوفمبر</option><option value="12">12 - ديسمبر</option></select></div>
+        <div style="flex:1"><label class="pg-label" for="pg-year" style="font-size:14px;margin-top:0">السنة</label>
+        <select class="pg-input" id="pg-year" required><option value="">السنة</option><option value="2026">2026</option><option value="2027">2027</option><option value="2028">2028</option></select></div>
+      </div>
+      <input id="pg-date" type="hidden">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 4px">
+        <span style="border:1.5px solid #dfe9e6;border-radius:10px;padding:5px 16px;font-weight:700;background:#fff">Visa</span>
+        <span style="border:1.5px solid #dfe9e6;border-radius:10px;padding:5px 16px;font-weight:700;background:#fff">Mastercard</span>
+      </div>
+      <p class="pg-note">الدفع يتم بما يعادل السعر بالدولار الأمريكي، ومتاح بفيزا وماستركارد وApple Pay وGoogle Pay. وسعر كشف العمالة لإصدار الكارت الصحي شامل الضريبة ولا يشمل رسوم منصة بلدي (60 ريال يدفعها العميل بنفسه).</p>
+      <button type="submit" class="pg-submit">تأكيد الحجز والانتقال للدفع</button>
+      <div id="pg-result" role="status" style="display:none;margin-top:16px;background:#e4fdf6;border:1px solid #c9f1e6;border-radius:14px;padding:14px 16px"></div>
+    </div>
+</form></div></section>
+<script>
+(function(){
+  var form=document.getElementById('pg-booking');
+  if(!form)return;
+  var cards=form.querySelectorAll('.pg-card');
+  var fields=document.getElementById('pg-fields');
+  var hint=document.getElementById('pg-hint');
+  var selected=null;
+  function selectCard(card,scroll){
+    if(selected){selected.classList.remove('pg-selected');selected.setAttribute('aria-pressed','false');}
+    selected=card;
+    card.classList.add('pg-selected');card.setAttribute('aria-pressed','true');
+    document.getElementById('pg-sel-name').textContent=card.getAttribute('data-pg-service');
+    document.getElementById('pg-sel-price').textContent=card.getAttribute('data-pg-price')+' ريال';
+    fields.classList.add('pg-show');
+    if(hint)hint.style.display='none';
+    if(scroll)fields.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+  cards.forEach(function(card){card.addEventListener('click',function(){selectCard(card,true);});});
+  function syncDate(){
+    var d=document.getElementById('pg-day'),m=document.getElementById('pg-month'),y=document.getElementById('pg-year'),h=document.getElementById('pg-date');
+    h.value=(d.value&&m.value&&y.value)?(y.value+'-'+m.value+'-'+d.value):'';
+    return h.value;
+  }
+  ['pg-day','pg-month','pg-year'].forEach(function(id){document.getElementById(id).addEventListener('change',syncDate);});
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!selected){alert('من فضلك اختر الخدمة أولًا من البطاقات.');return;}
+    var name=document.getElementById('pg-name').value.trim();
+    var phone=document.getElementById('pg-phone').value.trim();
+    if(!name){alert('من فضلك اكتب الاسم الكامل.');document.getElementById('pg-name').focus();return;}
+    if(!phone){alert('من فضلك اكتب رقم الجوال.');document.getElementById('pg-phone').focus();return;}
+    if(!syncDate()){alert('من فضلك اختر تاريخ الموعد: اليوم والشهر والسنة.');return;}
+    var link=selected.getAttribute('data-pg-link');
+    window.location.href=link+'?fullName='+encodeURIComponent(name);
+  });
+  // Category preselect: ?cat=laser or #booking-laser / #paymegate-booking?cat=laser
+  function catFromUrl(){
+    var m=(location.search+location.hash).match(/cat=([a-z]+)/);
+    if(m)return m[1];
+    m=location.hash.match(/booking-([a-z]+)/);
+    return m?m[1]:null;
+  }
+  var cat=catFromUrl();
+  if(cat){
+    var head=document.getElementById('pg-cat-'+cat);
+    if(head){
+      head.classList.add('pg-cat-hl');
+      setTimeout(function(){head.scrollIntoView({behavior:'smooth',block:'start'});},300);
+    }
+  }
+})();
+</script>
+<footer class="rh-footer">
         <div class="rh-footer-main">
             <div class="row g-4 g-lg-5">
                 <div class="col-lg-3 col-md-6 rh-footer-brand">
@@ -3239,7 +3356,7 @@
                                                     <li><a href="home-care.html">الفيتامينات الوريدية</a></li>
                                                     <li><a href="home-care.html">المختبر</a></li>
                                                     <li><a href="home-care.html">ممرضة زيارة منزلية</a></li>
-                                                    <li><a href="index.html#paymegate-booking">زيارة طبيب للمنزل</a></li>
+                                                    <li><a href="#paymegate-booking">زيارة طبيب للمنزل</a></li>
                                                     <li><a href="home-care.html">جلسات علاج طبيعي منزلي بالرياض</a></li>
                                             </ul>
                 </div>
@@ -3274,7 +3391,7 @@
                     <p class="rh-fhead">تواصل معنا</p>
                     <ul class="rh-fcontact">
                                                     <li></li>
-                                                                            <li><a href="index.html#paymegate-booking" target="_blank" rel="noopener"><i class="bi bi-calendar-check"></i> الحجز الإلكتروني</a></li>
+                                                                            <li><a href="#paymegate-booking" target="_blank" rel="noopener"><i class="bi bi-calendar-check"></i> الحجز الإلكتروني</a></li>
                                                                             <li><a href="mailto:shifa.sa39@gmail.com"><i class="bi bi-envelope"></i> <span dir="ltr">shifa.sa39@gmail.com</span></a></li>
                                                                             <li><span><i class="bi bi-geo-alt"></i> حي الرمال — الشيخ جابر الأحمد الصباح — الرياض 13256 — المملكة العربية السعودية</span></li>
                                             </ul>

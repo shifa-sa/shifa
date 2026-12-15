@@ -7172,91 +7172,151 @@
 
     
 <!-- ===== PayMeGate booking/payment block (added for rebrand) ===== -->
+<style>
+.pg-wrap{max-width:860px;margin:auto}
+.pg-cat{font-weight:800;color:#00785f;font-size:19px;margin:22px 0 10px;padding:6px 12px;border-radius:10px;transition:background .3s}
+.pg-cat.pg-cat-hl{background:#e4fdf6;box-shadow:inset 0 0 0 1.5px #00c19a}
+.pg-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:380px){.pg-grid{grid-template-columns:1fr}}
+.pg-card{background:#fff;border:1.5px solid #c9f1e6;border-radius:16px;padding:14px;text-align:right;cursor:pointer;font-family:inherit;color:#1f2937;width:100%;transition:border-color .2s,background .2s,transform .15s}
+.pg-card:hover{border-color:#00c19a;transform:translateY(-2px)}
+.pg-card.pg-selected{border-color:#00c19a;background:#e4fdf6;box-shadow:0 4px 14px rgba(0,193,154,.18)}
+.pg-card-name{font-size:15px;font-weight:700;line-height:1.6}
+.pg-card-price{color:#009e81;font-weight:800;font-size:17px;margin-top:6px}
+.pg-fields{display:none;background:#fff;border:2px solid #00c19a;border-radius:18px;padding:22px;margin-top:22px;box-shadow:0 6px 22px rgba(31,41,55,.06)}
+.pg-fields.pg-show{display:block}
+.pg-sel-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid #eef4f2;padding-bottom:12px}
+.pg-sel-name{font-weight:800;font-size:17px}
+.pg-sel-price{color:#009e81;font-weight:800;font-size:18px}
+.pg-label{display:block;font-weight:700;margin:14px 0 4px}
+.pg-input{width:100%;box-sizing:border-box;padding:12px 14px;border:1.5px solid #dfe9e6;border-radius:12px;font-size:16px;font-family:inherit;background:#fff}
+.pg-date-row{display:flex;gap:10px}
+.pg-submit{width:100%;background:#00c19a;color:#fff;border:0;border-radius:50px;padding:14px 28px;font-size:17px;font-weight:800;cursor:pointer;font-family:inherit;margin-top:6px}
+.pg-submit:hover{background:#009e81}
+.pg-note{color:#6b7280;margin:0 0 12px;font-size:14px;line-height:1.8}
+.pg-hint{text-align:center;color:#6b7280;margin-top:16px;font-size:15px}
+</style>
 <section id="paymegate-booking" dir="rtl" style="font-family:'Tajawal',Tahoma,Arial,sans-serif;background:#f5fdfb;padding:60px 20px">
-  <div style="max-width:760px;margin:auto">
-    <div style="text-align:center;margin-bottom:8px">
+<div class="pg-wrap">
+<div style="text-align:center;margin-bottom:8px">
       <span style="display:inline-block;background:#e4fdf6;color:#00785f;border-radius:50px;padding:3px 16px;font-weight:700;font-size:14px">حجز موعد</span>
       <h2 style="font-size:32px;margin:10px 0 6px;color:#1f2937">احجز موعدك والدفع إلكترونيًا</h2>
-      <p style="color:#6b7280;margin-top:0">املأ بياناتك واختر الخدمة، ثم انتقل لصفحة الدفع الآمنة لتأكيد الحجز.</p>
+      <p style="color:#6b7280;margin-top:0">اختر الخدمة من البطاقات، ثم أكمل بياناتك وانتقل لصفحة الدفع الآمنة لتأكيد الحجز.</p>
     </div>
-    <form id="pg-booking" style="background:#fff;border-radius:20px;padding:28px;box-shadow:0 6px 22px rgba(31,41,55,.06);border:1px solid #eef4f2;text-align:right">
-      <label for="pg-name" style="display:block;font-weight:700;margin:14px 0 4px">الاسم الكامل</label>
-      <input id="pg-name" required autocomplete="name" placeholder="اكتب اسمك الكامل" style="width:100%;padding:12px 14px;border:1.5px solid #dfe9e6;border-radius:12px;font-size:16px;font-family:inherit">
-      <label for="pg-phone" style="display:block;font-weight:700;margin:14px 0 4px">رقم الجوال</label>
-      <input id="pg-phone" required inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx" style="width:100%;padding:12px 14px;border:1.5px solid #dfe9e6;border-radius:12px;font-size:16px;font-family:inherit">
-      <label for="pg-service" style="display:block;font-weight:700;margin:14px 0 4px">الخدمة</label>
-      <select id="pg-service" required style="width:100%;padding:12px 14px;border:1.5px solid #dfe9e6;border-radius:12px;font-size:16px;font-family:inherit;background:#fff">
-        <option value="">اختر الخدمة…</option>
-        <option value="كشف العمالة لإصدار الكارت الصحي">كشف العمالة لإصدار الكارت الصحي — 250 ريال</option>
-        <option value="جلسة ليزر جسم كامل + رتوش">جلسة ليزر جسم كامل + رتوش — 196 ريال</option>
-        <option value="3 جلسات ليزر جسم كامل + رتوش">3 جلسات ليزر جسم كامل + رتوش — 596 ريال</option>
-        <option value="5 جلسات ليزر جسم كامل + رتوش">5 جلسات ليزر جسم كامل + رتوش — 896 ريال</option>
-        <option value="3 جلسات ليزر ميني بودي + رتوش">3 جلسات ليزر ميني بودي + رتوش — 496 ريال</option>
-        <option value="5 جلسات ليزر ميني بودي + رتوش">5 جلسات ليزر ميني بودي + رتوش — 696 ريال</option>
-        <option value="جلسة ليزر تشقير (حواجب + وجه + رتوش)">جلسة ليزر تشقير (حواجب + وجه + رتوش) — 96 ريال</option>
-        <option value="تنظيف بشرة هيدروفيشال + ماسك النضارة">تنظيف بشرة هيدروفيشال + ماسك النضارة — 196 ريال</option>
-        <option value="تنظيف بشرة هيدروفيشال + ديرما بن + ميزوثيرابي">تنظيف بشرة هيدروفيشال + ديرما بن + ميزوثيرابي — 396 ريال</option>
-        <option value="تنظيف الجير + تلميع + كشف الطبيب">تنظيف الجير + تلميع + كشف الطبيب — 96 ريال</option>
-        <option value="تبييض أسنان بالليزر">تبييض أسنان بالليزر — 496 ريال</option>
-        <option value="باقة الفحص الشامل">باقة الفحص الشامل — 496 ريال</option>
-        <option value="باقة الأمراض المنقولة جنسيًا">باقة الأمراض المنقولة جنسيًا — 596 ريال</option>
-        <option value="باقة الشعر">باقة الشعر — 396 ريال</option>
-        <option value="باقة السكري">باقة السكري — 196 ريال</option>
-        <option value="كشف عام للطفل + تحليل صورة دم كاملة CBC">كشف عام للطفل + تحليل صورة دم كاملة CBC — 96 ريال</option>
-        <option value="باقة سلامة الطفل">باقة سلامة الطفل — 296 ريال</option>
-      </select>
-      <label style="display:block;font-weight:700;margin:14px 0 4px">تاريخ الموعد المفضل</label>
-      <div style="display:flex;gap:10px" dir="rtl">
-        <div style="flex:1"><label for="pg-day" style="display:block;font-size:14px;font-weight:700;margin-bottom:4px">اليوم</label>
-        <select id="pg-day" required style="width:100%;padding:12px 10px;border:1.5px solid #dfe9e6;border-radius:12px;font-size:16px;font-family:inherit;background:#fff"><option value="">اليوم</option><option value="01">1</option><option value="02">2</option><option value="03">3</option><option value="04">4</option><option value="05">5</option><option value="06">6</option><option value="07">7</option><option value="08">8</option><option value="09">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option></select></div>
-        <div style="flex:1.4"><label for="pg-month" style="display:block;font-size:14px;font-weight:700;margin-bottom:4px">الشهر</label>
-        <select id="pg-month" required style="width:100%;padding:12px 10px;border:1.5px solid #dfe9e6;border-radius:12px;font-size:16px;font-family:inherit;background:#fff"><option value="">الشهر</option><option value="01">1 - يناير</option><option value="02">2 - فبراير</option><option value="03">3 - مارس</option><option value="04">4 - أبريل</option><option value="05">5 - مايو</option><option value="06">6 - يونيو</option><option value="07">7 - يوليو</option><option value="08">8 - أغسطس</option><option value="09">9 - سبتمبر</option><option value="10">10 - أكتوبر</option><option value="11">11 - نوفمبر</option><option value="12">12 - ديسمبر</option></select></div>
-        <div style="flex:1"><label for="pg-year" style="display:block;font-size:14px;font-weight:700;margin-bottom:4px">السنة</label>
-        <select id="pg-year" required style="width:100%;padding:12px 10px;border:1.5px solid #dfe9e6;border-radius:12px;font-size:16px;font-family:inherit;background:#fff"><option value="">السنة</option><option value="2026">2026</option><option value="2027">2027</option><option value="2028">2028</option></select></div>
+<form id="pg-booking" novalidate>
+<div class="pg-cat" id="pg-cat-company" data-pg-cat="company">خدمات الشركات</div>
+<div class="pg-grid">
+<button type="button" class="pg-card" data-pg-service="كشف العمالة لإصدار الكارت الصحي" data-pg-price="250" data-pg-link="https://paymegate.com/checkout/f04b418f-243d-465d-8a1b-08f47f33322d" aria-pressed="false"><div class="pg-card-name">كشف العمالة لإصدار الكارت الصحي</div><div class="pg-card-price">250 ريال</div></button>
+<button type="button" class="pg-card" data-pg-service="فحص العمالة الوافدة لإصدار الإقامة" data-pg-price="200" data-pg-link="https://paymegate.com/checkout/f36cc3b4-926a-4960-8e2f-92442f96ffd8" aria-pressed="false"><div class="pg-card-name">فحص العمالة الوافدة لإصدار الإقامة</div><div class="pg-card-price">200 ريال</div></button>
+<button type="button" class="pg-card" data-pg-service="باقة الفحص الشامل" data-pg-price="496" data-pg-link="https://paymegate.com/checkout/dd4c298c-9cf2-4cf0-922e-146f6256e41d" aria-pressed="false"><div class="pg-card-name">باقة الفحص الشامل</div><div class="pg-card-price">496 ريال</div></button>
+</div>
+<div class="pg-cat" id="pg-cat-laser" data-pg-cat="laser">الليزر والجلدية</div>
+<div class="pg-grid">
+<button type="button" class="pg-card" data-pg-service="جلسة ليزر جسم كامل + رتوش" data-pg-price="196" data-pg-link="https://paymegate.com/checkout/00e8a99f-aa6d-4992-baba-93ca8f2eb092" aria-pressed="false"><div class="pg-card-name">جلسة ليزر جسم كامل + رتوش</div><div class="pg-card-price">196 ريال</div></button>
+<button type="button" class="pg-card" data-pg-service="3 جلسات ليزر جسم كامل + رتوش" data-pg-price="596" data-pg-link="https://paymegate.com/checkout/1374d70d-62e3-4103-9396-4b7cb05f3b13" aria-pressed="false"><div class="pg-card-name">3 جلسات ليزر جسم كامل + رتوش</div><div class="pg-card-price">596 ريال</div></button>
+<button type="button" class="pg-card" data-pg-service="5 جلسات ليزر جسم كامل + رتوش" data-pg-price="896" data-pg-link="https://paymegate.com/checkout/acae19b9-1fb6-49db-a602-8e296983f1b6" aria-pressed="false"><div class="pg-card-name">5 جلسات ليزر جسم كامل + رتوش</div><div class="pg-card-price">896 ريال</div></button>
+<button type="button" class="pg-card" data-pg-service="3 جلسات ليزر ميني بودي + رتوش" data-pg-price="496" data-pg-link="https://paymegate.com/checkout/3f410228-d209-44a5-b67b-2d304a90015b" aria-pressed="false"><div class="pg-card-name">3 جلسات ليزر ميني بودي + رتوش</div><div class="pg-card-price">496 ريال</div></button>
+<button type="button" class="pg-card" data-pg-service="5 جلسات ليزر ميني بودي + رتوش" data-pg-price="696" data-pg-link="https://paymegate.com/checkout/838e9779-0051-408a-aa26-d49202a03268" aria-pressed="false"><div class="pg-card-name">5 جلسات ليزر ميني بودي + رتوش</div><div class="pg-card-price">696 ريال</div></button>
+<button type="button" class="pg-card" data-pg-service="جلسة ليزر تشقير (حواجب + وجه + رتوش)" data-pg-price="96" data-pg-link="https://paymegate.com/checkout/7db12990-7395-46ac-be60-b2b2c213963b" aria-pressed="false"><div class="pg-card-name">جلسة ليزر تشقير (حواجب + وجه + رتوش)</div><div class="pg-card-price">96 ريال</div></button>
+<button type="button" class="pg-card" data-pg-service="تنظيف بشرة هيدروفيشال + ماسك النضارة" data-pg-price="196" data-pg-link="https://paymegate.com/checkout/593eb986-4960-4c05-9801-66452a838e59" aria-pressed="false"><div class="pg-card-name">تنظيف بشرة هيدروفيشال + ماسك النضارة</div><div class="pg-card-price">196 ريال</div></button>
+<button type="button" class="pg-card" data-pg-service="تنظيف بشرة هيدروفيشال + ديرما بن + ميزوثيرابي" data-pg-price="396" data-pg-link="https://paymegate.com/checkout/cc5d11e7-46bc-458b-b8fe-f8ed1892c7e8" aria-pressed="false"><div class="pg-card-name">تنظيف بشرة هيدروفيشال + ديرما بن + ميزوثيرابي</div><div class="pg-card-price">396 ريال</div></button>
+</div>
+<div class="pg-cat" id="pg-cat-dental" data-pg-cat="dental">الأسنان</div>
+<div class="pg-grid">
+<button type="button" class="pg-card" data-pg-service="تنظيف الجير + تلميع + كشف الطبيب" data-pg-price="96" data-pg-link="https://paymegate.com/checkout/1c041b3c-5fd1-4219-92e1-5642c77b487d" aria-pressed="false"><div class="pg-card-name">تنظيف الجير + تلميع + كشف الطبيب</div><div class="pg-card-price">96 ريال</div></button>
+<button type="button" class="pg-card" data-pg-service="تبييض أسنان بالليزر" data-pg-price="496" data-pg-link="https://paymegate.com/checkout/3f738393-30a6-40f4-a215-e262b3173a26" aria-pressed="false"><div class="pg-card-name">تبييض أسنان بالليزر</div><div class="pg-card-price">496 ريال</div></button>
+</div>
+<div class="pg-cat" id="pg-cat-lab" data-pg-cat="lab">المختبر</div>
+<div class="pg-grid">
+<button type="button" class="pg-card" data-pg-service="باقة الفحص الشامل" data-pg-price="496" data-pg-link="https://paymegate.com/checkout/dd4c298c-9cf2-4cf0-922e-146f6256e41d" aria-pressed="false"><div class="pg-card-name">باقة الفحص الشامل</div><div class="pg-card-price">496 ريال</div></button>
+<button type="button" class="pg-card" data-pg-service="باقة الأمراض المنقولة جنسيًا" data-pg-price="596" data-pg-link="https://paymegate.com/checkout/899a3b62-c188-4384-8dbb-23581b43b6d0" aria-pressed="false"><div class="pg-card-name">باقة الأمراض المنقولة جنسيًا</div><div class="pg-card-price">596 ريال</div></button>
+<button type="button" class="pg-card" data-pg-service="باقة الشعر" data-pg-price="396" data-pg-link="https://paymegate.com/checkout/c78d04e8-2f4d-46fa-b2a1-c83635c49a48" aria-pressed="false"><div class="pg-card-name">باقة الشعر</div><div class="pg-card-price">396 ريال</div></button>
+<button type="button" class="pg-card" data-pg-service="باقة السكري" data-pg-price="196" data-pg-link="https://paymegate.com/checkout/dfdef131-bb67-4ab2-8171-f6f042900be5" aria-pressed="false"><div class="pg-card-name">باقة السكري</div><div class="pg-card-price">196 ريال</div></button>
+</div>
+<div class="pg-cat" id="pg-cat-kids" data-pg-cat="kids">الأطفال</div>
+<div class="pg-grid">
+<button type="button" class="pg-card" data-pg-service="كشف عام للطفل + تحليل صورة دم كاملة CBC" data-pg-price="96" data-pg-link="https://paymegate.com/checkout/4fe86d17-6532-4d7c-a7c6-f0d3aac5adc7" aria-pressed="false"><div class="pg-card-name">كشف عام للطفل + تحليل صورة دم كاملة CBC</div><div class="pg-card-price">96 ريال</div></button>
+<button type="button" class="pg-card" data-pg-service="باقة سلامة الطفل" data-pg-price="296" data-pg-link="https://paymegate.com/checkout/8d2a278f-12a8-4694-bb4a-086427c6d3a9" aria-pressed="false"><div class="pg-card-name">باقة سلامة الطفل</div><div class="pg-card-price">296 ريال</div></button>
+</div>
+<p class="pg-hint" id="pg-hint">اختر خدمة من البطاقات بالأعلى لإكمال الحجز</p>
+<div class="pg-fields" id="pg-fields">
+      <div class="pg-sel-row"><span class="pg-sel-name" id="pg-sel-name"></span><span class="pg-sel-price" id="pg-sel-price"></span></div>
+      <label class="pg-label" for="pg-name">الاسم الكامل</label>
+      <input class="pg-input" id="pg-name" required autocomplete="name" placeholder="اكتب اسمك الكامل">
+      <label class="pg-label" for="pg-phone">رقم الجوال</label>
+      <input class="pg-input" id="pg-phone" required inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx">
+      <label class="pg-label">تاريخ الموعد المفضل</label>
+      <div class="pg-date-row">
+        <div style="flex:1"><label class="pg-label" for="pg-day" style="font-size:14px;margin-top:0">اليوم</label>
+        <select class="pg-input" id="pg-day" required><option value="">اليوم</option><option value="01">1</option><option value="02">2</option><option value="03">3</option><option value="04">4</option><option value="05">5</option><option value="06">6</option><option value="07">7</option><option value="08">8</option><option value="09">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option></select></div>
+        <div style="flex:1.4"><label class="pg-label" for="pg-month" style="font-size:14px;margin-top:0">الشهر</label>
+        <select class="pg-input" id="pg-month" required><option value="">الشهر</option><option value="01">1 - يناير</option><option value="02">2 - فبراير</option><option value="03">3 - مارس</option><option value="04">4 - أبريل</option><option value="05">5 - مايو</option><option value="06">6 - يونيو</option><option value="07">7 - يوليو</option><option value="08">8 - أغسطس</option><option value="09">9 - سبتمبر</option><option value="10">10 - أكتوبر</option><option value="11">11 - نوفمبر</option><option value="12">12 - ديسمبر</option></select></div>
+        <div style="flex:1"><label class="pg-label" for="pg-year" style="font-size:14px;margin-top:0">السنة</label>
+        <select class="pg-input" id="pg-year" required><option value="">السنة</option><option value="2026">2026</option><option value="2027">2027</option><option value="2028">2028</option></select></div>
       </div>
       <input id="pg-date" type="hidden">
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 4px">
         <span style="border:1.5px solid #dfe9e6;border-radius:10px;padding:5px 16px;font-weight:700;background:#fff">Visa</span>
         <span style="border:1.5px solid #dfe9e6;border-radius:10px;padding:5px 16px;font-weight:700;background:#fff">Mastercard</span>
       </div>
-      <p style="color:#6b7280;margin:0 0 12px">الدفع يتم بما يعادل السعر بالدولار الأمريكي، ومتاح بفيزا وماستركارد وApple Pay وGoogle Pay. وسعر كشف العمالة لإصدار الكارت الصحي شامل الضريبة ولا يشمل رسوم منصة بلدي (60 ريال يدفعها العميل بنفسه).</p>
-      <button type="submit" style="width:100%;background:#00c19a;color:#fff;border:0;border-radius:50px;padding:13px 28px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit">تأكيد الحجز والانتقال للدفع</button>
+      <p class="pg-note">الدفع يتم بما يعادل السعر بالدولار الأمريكي، ومتاح بفيزا وماستركارد وApple Pay وGoogle Pay. وسعر كشف العمالة لإصدار الكارت الصحي شامل الضريبة ولا يشمل رسوم منصة بلدي (60 ريال يدفعها العميل بنفسه).</p>
+      <button type="submit" class="pg-submit">تأكيد الحجز والانتقال للدفع</button>
       <div id="pg-result" role="status" style="display:none;margin-top:16px;background:#e4fdf6;border:1px solid #c9f1e6;border-radius:14px;padding:14px 16px"></div>
-    </form>
-  </div>
-</section>
+    </div>
+</form></div></section>
 <script>
-// روابط دفع PayMeGate: أنشئ رابطًا من لوحة التحكم لكل خدمة/باقة والصقه هنا بين علامتي التنصيص.
-var PAYMEGATE_LINKS = {
-  "كشف العمالة لإصدار الكارت الصحي": "https://www.paymegate.com/checkout/f04b418f-243d-465d-8a1b-08f47f33322d",
-  "جلسة ليزر جسم كامل + رتوش": "https://www.paymegate.com/checkout/00e8a99f-aa6d-4992-baba-93ca8f2eb092",
-  "3 جلسات ليزر جسم كامل + رتوش": "https://www.paymegate.com/checkout/1374d70d-62e3-4103-9396-4b7cb05f3b13",
-  "5 جلسات ليزر جسم كامل + رتوش": "https://www.paymegate.com/checkout/acae19b9-1fb6-49db-a602-8e296983f1b6",
-  "3 جلسات ليزر ميني بودي + رتوش": "https://www.paymegate.com/checkout/3f410228-d209-44a5-b67b-2d304a90015b",
-  "5 جلسات ليزر ميني بودي + رتوش": "https://www.paymegate.com/checkout/838e9779-0051-408a-aa26-d49202a03268",
-  "جلسة ليزر تشقير (حواجب + وجه + رتوش)": "https://www.paymegate.com/checkout/7db12990-7395-46ac-be60-b2b2c213963b",
-  "تنظيف بشرة هيدروفيشال + ماسك النضارة": "https://www.paymegate.com/checkout/593eb986-4960-4c05-9801-66452a838e59",
-  "تنظيف بشرة هيدروفيشال + ديرما بن + ميزوثيرابي": "https://www.paymegate.com/checkout/cc5d11e7-46bc-458b-b8fe-f8ed1892c7e8",
-  "تنظيف الجير + تلميع + كشف الطبيب": "https://www.paymegate.com/checkout/1c041b3c-5fd1-4219-92e1-5642c77b487d",
-  "تبييض أسنان بالليزر": "https://www.paymegate.com/checkout/3f738393-30a6-40f4-a215-e262b3173a26",
-  "باقة الفحص الشامل": "https://www.paymegate.com/checkout/dd4c298c-9cf2-4cf0-922e-146f6256e41d",
-  "باقة الأمراض المنقولة جنسيًا": "https://www.paymegate.com/checkout/899a3b62-c188-4384-8dbb-23581b43b6d0",
-  "باقة الشعر": "https://www.paymegate.com/checkout/c78d04e8-2f4d-46fa-b2a1-c83635c49a48",
-  "باقة السكري": "https://www.paymegate.com/checkout/dfdef131-bb67-4ab2-8171-f6f042900be5",
-  "كشف عام للطفل + تحليل صورة دم كاملة CBC": "https://www.paymegate.com/checkout/4fe86d17-6532-4d7c-a7c6-f0d3aac5adc7",
-  "باقة سلامة الطفل": "https://www.paymegate.com/checkout/8d2a278f-12a8-4694-bb4a-086427c6d3a9"
-};
-document.getElementById('pg-booking').addEventListener('submit', function(e){
-  e.preventDefault();
-  var service = document.getElementById('pg-service').value;
-  var link = PAYMEGATE_LINKS[service];
-  if (link) { var nm=document.getElementById('pg-name').value; window.location.href = link + (nm ? '?fullName=' + encodeURIComponent(nm) : ''); return; }
-  var r = document.getElementById('pg-result');
-  r.style.display = 'block';
-  r.textContent = 'شكرًا ' + document.getElementById('pg-name').value + ' — تم استلام طلب حجز «' + service + '» بتاريخ ' + document.getElementById('pg-date').value + '. رابط دفع PayMeGate لهذه الخدمة لم يُضف بعد، وسيتوفر الدفع بالبطاقة قريبًا.';
-});
+(function(){
+  var form=document.getElementById('pg-booking');
+  if(!form)return;
+  var cards=form.querySelectorAll('.pg-card');
+  var fields=document.getElementById('pg-fields');
+  var hint=document.getElementById('pg-hint');
+  var selected=null;
+  function selectCard(card,scroll){
+    if(selected){selected.classList.remove('pg-selected');selected.setAttribute('aria-pressed','false');}
+    selected=card;
+    card.classList.add('pg-selected');card.setAttribute('aria-pressed','true');
+    document.getElementById('pg-sel-name').textContent=card.getAttribute('data-pg-service');
+    document.getElementById('pg-sel-price').textContent=card.getAttribute('data-pg-price')+' ريال';
+    fields.classList.add('pg-show');
+    if(hint)hint.style.display='none';
+    if(scroll)fields.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+  cards.forEach(function(card){card.addEventListener('click',function(){selectCard(card,true);});});
+  function syncDate(){
+    var d=document.getElementById('pg-day'),m=document.getElementById('pg-month'),y=document.getElementById('pg-year'),h=document.getElementById('pg-date');
+    h.value=(d.value&&m.value&&y.value)?(y.value+'-'+m.value+'-'+d.value):'';
+    return h.value;
+  }
+  ['pg-day','pg-month','pg-year'].forEach(function(id){document.getElementById(id).addEventListener('change',syncDate);});
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!selected){alert('من فضلك اختر الخدمة أولًا من البطاقات.');return;}
+    var name=document.getElementById('pg-name').value.trim();
+    var phone=document.getElementById('pg-phone').value.trim();
+    if(!name){alert('من فضلك اكتب الاسم الكامل.');document.getElementById('pg-name').focus();return;}
+    if(!phone){alert('من فضلك اكتب رقم الجوال.');document.getElementById('pg-phone').focus();return;}
+    if(!syncDate()){alert('من فضلك اختر تاريخ الموعد: اليوم والشهر والسنة.');return;}
+    var link=selected.getAttribute('data-pg-link');
+    window.location.href=link+'?fullName='+encodeURIComponent(name);
+  });
+  // Category preselect: ?cat=laser or #booking-laser / #paymegate-booking?cat=laser
+  function catFromUrl(){
+    var m=(location.search+location.hash).match(/cat=([a-z]+)/);
+    if(m)return m[1];
+    m=location.hash.match(/booking-([a-z]+)/);
+    return m?m[1]:null;
+  }
+  var cat=catFromUrl();
+  if(cat){
+    var head=document.getElementById('pg-cat-'+cat);
+    if(head){
+      head.classList.add('pg-cat-hl');
+      setTimeout(function(){head.scrollIntoView({behavior:'smooth',block:'start'});},300);
+    }
+  }
+})();
 </script>
-<!-- ===== /PayMeGate block ===== -->
 <footer class="rh-footer">
         <div class="rh-footer-main">
             <div class="row g-4 g-lg-5">
