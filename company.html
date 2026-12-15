@@ -3240,9 +3240,24 @@
 .pg-badge{display:inline-flex;align-items:center;gap:6px;border:2px solid #dfe9e6;border-radius:12px;padding:10px 20px;font-size:18px;font-weight:800;background:#fff;color:#1f2937;box-shadow:0 2px 8px rgba(31,41,55,.08);line-height:1}
 .pg-badge-visa{font-style:italic;color:#1a1f71;letter-spacing:1px}
 .pg-badge-apple{background:#000;color:#fff;border-color:#000}
-.pg-datetime-row{display:flex;gap:10px;flex-wrap:wrap}
-.pg-datetime-row>div{flex:1;min-width:150px}
-.pg-date-note{color:#b45309;font-size:14px;font-weight:700;margin:8px 0 0;display:none}
+.pg-date-note{color:#b45309;font-size:14px;font-weight:700;margin:2px 0 8px;display:none}
+.pg-days{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 12px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.pg-day{flex:0 0 70px;min-height:88px;border:1.5px solid #c9f1e6;border-radius:16px;background:#f5fdfb;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:8px 2px;scroll-snap-align:start;transition:border-color .15s,background .15s,transform .15s}
+.pg-day:hover{border-color:#00c19a;transform:translateY(-2px)}
+.pg-day:focus-visible,.pg-time-chip:focus-visible{outline:3px solid #00c19a;outline-offset:2px}
+.pg-day .dow{font-size:12.5px;color:#6b7280;font-weight:700;line-height:1.3}
+.pg-day .dnum{font-size:25px;font-weight:800;color:#1f2937;line-height:1.15}
+.pg-day .dmon{font-size:12px;color:#6b7280;line-height:1.3}
+.pg-day .dtag{font-size:11px;color:#009e81;font-weight:800;line-height:1.3;min-height:14px}
+.pg-day.pg-picked{background:#00c19a;border-color:#00c19a;box-shadow:0 4px 14px rgba(0,193,154,.30)}
+.pg-day.pg-picked .dow,.pg-day.pg-picked .dnum,.pg-day.pg-picked .dmon,.pg-day.pg-picked .dtag{color:#fff}
+.pg-times{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;padding:4px 0 4px}
+.pg-time-chip{min-height:54px;border:1.5px solid #c9f1e6;border-radius:14px;background:#fff;color:#1f2937;font-family:inherit;font-size:15.5px;font-weight:800;cursor:pointer;padding:8px 4px;transition:border-color .15s,background .15s,transform .15s}
+.pg-time-chip:hover:not(:disabled){border-color:#00c19a;transform:translateY(-2px)}
+.pg-time-chip.pg-picked{background:#00c19a;border-color:#00c19a;color:#fff;box-shadow:0 4px 14px rgba(0,193,154,.30)}
+.pg-time-chip:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through;background:#f3f4f6;color:#6b7280}
+.pg-times-hint{grid-column:1/-1;color:#6b7280;font-size:14.5px;margin:2px 0 6px}
+.pg-dt-summary{display:none;background:#e4fdf6;border:1px solid #c9f1e6;color:#00785f;font-weight:800;font-size:15.5px;border-radius:12px;padding:10px 14px;margin:12px 0 4px;text-align:center}
 </style>
 <section id="paymegate-booking" dir="rtl" style="scroll-margin-top:90px;font-family:'Tajawal',Tahoma,Arial,sans-serif;background:#f5fdfb;padding:60px 20px">
 <div class="pg-wrap">
@@ -3272,13 +3287,12 @@
       <input class="pg-input" id="pg-name" required autocomplete="name" placeholder="اكتب اسمك الكامل">
       <label class="pg-label" for="pg-phone">رقم الجوال</label>
       <input class="pg-input" id="pg-phone" required inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx">
-      <div class="pg-datetime-row">
-        <div><label class="pg-label" for="pg-date-select">يوم الموعد</label>
-        <select class="pg-input" id="pg-date-select" required><option value="">اختر اليوم</option></select></div>
-        <div><label class="pg-label" for="pg-time">الوقت المفضل</label>
-        <select class="pg-input" id="pg-time" required><option value="">اختر الوقت</option></select></div>
-      </div>
+      <span class="pg-label">يوم الموعد</span>
+      <div class="pg-days" id="pg-days" role="radiogroup" aria-label="يوم الموعد"></div>
       <p class="pg-date-note" id="pg-date-note"></p>
+      <span class="pg-label">الوقت المفضل</span>
+      <div class="pg-times" id="pg-times" role="radiogroup" aria-label="الوقت المفضل"></div>
+      <p class="pg-dt-summary" id="pg-dt-summary"></p>
       <input id="pg-date" type="hidden">
       <div class="pg-pay"><div class="pg-pay-title">طرق الدفع المتاحة</div>
       <div class="pg-pay-badges" dir="ltr">
@@ -3287,7 +3301,7 @@
         <span class="pg-badge pg-badge-apple">Apple&nbsp;Pay</span>
         <span class="pg-badge"><span><span style="color:#4285f4">G</span><span style="color:#ea4335">o</span><span style="color:#fbbc05">o</span><span style="color:#4285f4">g</span><span style="color:#34a853">l</span><span style="color:#ea4335">e</span></span>&nbsp;Pay</span>
       </div></div>
-      <p class="pg-note">الدفع آمن وبما يعادل السعر بالدولار. كشف الكارت الصحي شامل الضريبة، ورسوم بلدي 60 ريال على العميل.</p>
+      <p class="pg-note">الدفع آمن وبما يعادل السعر بالدولار. كشف الكارت الصحي شامل الضريبة.</p>
       <button type="submit" class="pg-submit">تأكيد الحجز والانتقال للدفع</button>
       <div id="pg-result" role="status" style="display:none;margin-top:16px;background:#e4fdf6;border:1px solid #c9f1e6;border-radius:14px;padding:14px 16px"></div>
     </div>
@@ -3332,53 +3346,99 @@
     if(h<18)return (h-12)+':00 عصرًا';
     return (h-12)+':00 مساءً';
   }
+  var pgSelDate='',pgSelTime='',pgSelIsToday=false,pgSelDateLabel='';
   function pgBuildDates(){
-    var sel=document.getElementById('pg-date-select');
+    var box=document.getElementById('pg-days');
     var note=document.getElementById('pg-date-note');
+    if(!box)return 0;
     var now=pgRiyadhNow();
     var todaySlots=pgSlotsFor(true,now);
-    sel.innerHTML='<option value="">اختر اليوم</option>';
-    var added=0,todaySkipped=false;
+    box.innerHTML='';
+    var added=0,todaySkipped=false,stillValid=false;
     for(var i=0;i<30;i++){
       var d=new Date(Date.UTC(now.year,now.month-1,now.day+i,12,0,0));
       if(d.getUTCDay()===5)continue; // Friday closed
       if(i===0&&todaySlots.length===0){todaySkipped=true;continue;}
       var val=d.getUTCFullYear()+'-'+pgPad(d.getUTCMonth()+1)+'-'+pgPad(d.getUTCDate());
-      var label=PG_WEEKDAYS[d.getUTCDay()]+' '+d.getUTCDate()+' '+PG_MONTHS[d.getUTCMonth()]+' '+d.getUTCFullYear();
-      if(i===0)label+=' (اليوم)';
-      else if(i===1)label+=' (غدًا)';
-      var o=document.createElement('option');o.value=val;o.textContent=label;
-      o.setAttribute('data-today',i===0?'1':'0');
-      sel.appendChild(o);added++;
+      var fullLabel=PG_WEEKDAYS[d.getUTCDay()]+' '+d.getUTCDate()+' '+PG_MONTHS[d.getUTCMonth()]+' '+d.getUTCFullYear();
+      var tag=(i===0?'اليوم':(i===1?'غدًا':''));
+      var b=document.createElement('button');
+      b.type='button';b.className='pg-day';b.setAttribute('role','radio');
+      b.setAttribute('aria-checked',val===pgSelDate?'true':'false');
+      b.setAttribute('aria-label',fullLabel+(tag?' ('+tag+')':''));
+      if(val===pgSelDate){b.classList.add('pg-picked');stillValid=true;pgSelIsToday=(i===0);pgSelDateLabel=fullLabel;}
+      b.innerHTML='<span class="dow">'+PG_WEEKDAYS[d.getUTCDay()]+'</span><span class="dnum">'+d.getUTCDate()+'</span><span class="dmon">'+PG_MONTHS[d.getUTCMonth()]+'</span><span class="dtag">'+tag+'</span>';
+      (function(v,isToday,label,btn){
+        btn.addEventListener('click',function(){
+          pgSelDate=v;pgSelIsToday=isToday;pgSelDateLabel=label;
+          var all=box.querySelectorAll('.pg-day');
+          all.forEach(function(x){x.classList.remove('pg-picked');x.setAttribute('aria-checked','false');});
+          btn.classList.add('pg-picked');btn.setAttribute('aria-checked','true');
+          pgBuildTimes();
+        });
+      })(val,i===0,fullLabel,b);
+      box.appendChild(b);added++;
     }
-    if(todaySkipped&&note){
-      note.textContent='انتهت مواعيد اليوم المتاحة، أول موعد متاح في الأيام التالية بالأسفل.';
-      note.style.display='block';
+    if(pgSelDate&&!stillValid){pgSelDate='';pgSelTime='';pgSelIsToday=false;pgSelDateLabel='';}
+    if(note){
+      if(todaySkipped){
+        note.textContent='انتهت مواعيد اليوم المتاحة، أول موعد متاح في الأيام التالية.';
+        note.style.display='block';
+      }else{note.style.display='none';}
     }
     return added;
   }
   function pgBuildTimes(){
-    var dsel=document.getElementById('pg-date-select');
-    var tsel=document.getElementById('pg-time');
-    var opt=dsel.options[dsel.selectedIndex];
-    var isToday=!!(opt&&opt.getAttribute('data-today')==='1');
-    var slots=dsel.value?pgSlotsFor(isToday,pgRiyadhNow()):[];
-    tsel.innerHTML='<option value="">اختر الوقت</option>';
-    slots.forEach(function(h){
-      var o=document.createElement('option');
-      o.value=pgPad(h)+':00';o.textContent=pgTimeLabel(h);
-      tsel.appendChild(o);
+    var box=document.getElementById('pg-times');
+    if(!box)return;
+    box.innerHTML='';
+    if(!pgSelDate){
+      pgSelTime='';
+      var hint=document.createElement('p');
+      hint.className='pg-times-hint';
+      hint.textContent='اختر يوم الموعد أولًا لتظهر الأوقات المتاحة.';
+      box.appendChild(hint);
+      syncDate();return;
+    }
+    var avail=pgSlotsFor(pgSelIsToday,pgRiyadhNow());
+    if(pgSelTime&&avail.indexOf(+pgSelTime.split(':')[0])===-1)pgSelTime='';
+    PG_SLOTS.forEach(function(h){
+      var val=pgPad(h)+':00';
+      var ok=avail.indexOf(h)!==-1;
+      var b=document.createElement('button');
+      b.type='button';b.className='pg-time-chip';b.setAttribute('role','radio');
+      b.textContent=pgTimeLabel(h);
+      b.disabled=!ok;
+      b.setAttribute('aria-checked',val===pgSelTime?'true':'false');
+      if(val===pgSelTime)b.classList.add('pg-picked');
+      if(ok){
+        (function(v,btn){
+          btn.addEventListener('click',function(){
+            pgSelTime=v;
+            var all=box.querySelectorAll('.pg-time-chip');
+            all.forEach(function(x){x.classList.remove('pg-picked');x.setAttribute('aria-checked','false');});
+            btn.classList.add('pg-picked');btn.setAttribute('aria-checked','true');
+            syncDate();
+          });
+        })(val,b);
+      }
+      box.appendChild(b);
     });
     syncDate();
   }
   function syncDate(){
-    var d=document.getElementById('pg-date-select'),t=document.getElementById('pg-time'),h=document.getElementById('pg-date');
-    h.value=(d.value&&t.value)?(d.value+' '+t.value):'';
+    var h=document.getElementById('pg-date');
+    var sum=document.getElementById('pg-dt-summary');
+    h.value=(pgSelDate&&pgSelTime)?(pgSelDate+' '+pgSelTime):'';
+    if(sum){
+      if(h.value){
+        sum.textContent='الموعد المختار: '+pgSelDateLabel+' — '+pgTimeLabel(+pgSelTime.split(':')[0]);
+        sum.style.display='block';
+      }else{sum.style.display='none';sum.textContent='';}
+    }
     return h.value;
   }
-  pgBuildDates();
-  document.getElementById('pg-date-select').addEventListener('change',pgBuildTimes);
-  document.getElementById('pg-time').addEventListener('change',syncDate);
+  pgBuildDates();pgBuildTimes();
   var submitting=false;
   form.addEventListener('submit',function(e){
     e.preventDefault();
