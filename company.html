@@ -3047,8 +3047,8 @@
 </h2>
 
 
-                    <form method="POST" action="#">
-                        <input type="hidden" name="_token" value="iKbpxFRMOGUgawBkxWaREGN53H12paQO7ToSa0Wj">                        <div class="row g-4">
+                    <form id="company-request-form" novalidate>
+                                                <div class="row g-4">
 
                             <!-- الاسم -->
                             <div class="col-md-6">
@@ -3306,16 +3306,52 @@
     return h.value;
   }
   ['pg-day','pg-month','pg-year'].forEach(function(id){document.getElementById(id).addEventListener('change',syncDate);});
+  // Keep the year list current instead of hard-coding years that go stale.
+  (function(){
+    var y=document.getElementById('pg-year'),now=new Date().getFullYear();
+    y.innerHTML='<option value="">السنة</option>';
+    for(var i=0;i<3;i++){var o=document.createElement('option');o.value=String(now+i);o.textContent=String(now+i);y.appendChild(o);}
+  })();
+  var submitting=false;
   form.addEventListener('submit',function(e){
     e.preventDefault();
+    if(submitting)return;
     if(!selected){alert('من فضلك اختر الخدمة أولًا من البطاقات.');return;}
-    var name=document.getElementById('pg-name').value.trim();
-    var phone=document.getElementById('pg-phone').value.trim();
-    if(!name){alert('من فضلك اكتب الاسم الكامل.');document.getElementById('pg-name').focus();return;}
-    if(!phone){alert('من فضلك اكتب رقم الجوال.');document.getElementById('pg-phone').focus();return;}
-    if(!syncDate()){alert('من فضلك اختر تاريخ الموعد: اليوم والشهر والسنة.');return;}
+    var name=document.getElementById('pg-name').value.trim().replace(/\s+/g,' ');
+    var phoneRaw=document.getElementById('pg-phone').value.trim();
+    var phone=phoneRaw.replace(/[\s\-()]/g,'');
+    if(name.length<3){alert('من فضلك اكتب الاسم الكامل.');document.getElementById('pg-name').focus();return;}
+    if(!/^(?:\+?966|0)?5\d{8}$/.test(phone)){alert('من فضلك اكتب رقم جوال سعودي صحيح يبدأ بـ 05 ويتكون من 10 أرقام.');document.getElementById('pg-phone').focus();return;}
+    var dateStr=syncDate();
+    if(!dateStr){alert('من فضلك اختر تاريخ الموعد: اليوم والشهر والسنة.');return;}
+    var parts=dateStr.split('-'),yy=+parts[0],mm=+parts[1],dd=+parts[2];
+    var chosen=new Date(yy,mm-1,dd);
+    if(chosen.getFullYear()!==yy||chosen.getMonth()!==mm-1||chosen.getDate()!==dd){
+      alert('التاريخ المختار غير موجود، من فضلك راجع اليوم والشهر.');return;
+    }
+    var today=new Date();today.setHours(0,0,0,0);
+    if(chosen<today){alert('تاريخ الموعد لا يمكن أن يكون في الماضي، من فضلك اختر اليوم أو تاريخًا بعده.');return;}
+    if(chosen.getDay()===5){alert('المجمع مغلق يوم الجمعة، من فضلك اختر يومًا آخر من السبت إلى الخميس.');return;}
+    submitting=true;
+    var btn=form.querySelector('.pg-submit');
+    if(btn){btn.disabled=true;btn.textContent='جارٍ تجهيز الحجز…';}
     var link=selected.getAttribute('data-pg-link');
-    window.location.href=link+'?fullName='+encodeURIComponent(name);
+    var now=new Date();
+    var bookingNo='SH-'+now.getFullYear()+('0'+(now.getMonth()+1)).slice(-2)+('0'+now.getDate()).slice(-2)+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
+    var payUrl=link+'?fullName='+encodeURIComponent(name);
+    function showResult(){
+      var box=document.getElementById('pg-result');
+      if(btn)btn.style.display='none';
+      if(box){
+        box.style.display='block';
+        box.innerHTML='رقم حجزك: <strong dir="ltr">'+bookingNo+'</strong><br>احتفظ بالرقم ده، واضغط الزر لإتمام الدفع وتأكيد الحجز.<br><a class="pg-submit" style="display:inline-block;text-align:center;text-decoration:none;margin-top:12px" href="'+payUrl+'">إتمام الدفع</a>';
+        box.scrollIntoView({behavior:'smooth',block:'center'});
+      }else{window.location.href=payUrl;}
+    }
+    var body=new URLSearchParams({bookingNo:bookingNo,name:name,phone:phone,service:selected.getAttribute('data-pg-service'),price:selected.getAttribute('data-pg-price'),date:dateStr,website:''});
+    var timeout=new Promise(function(resolve){setTimeout(resolve,4000);});
+    var send=fetch('https://script.google.com/macros/s/AKfycbwc-x7mHryeYG8zhzebdDRRH3x_myKG4V2deGGiiTRNZPrsQ3Rw0Xy_o2cqpnCshYkh/exec',{method:'POST',mode:'no-cors',body:body}).catch(function(){});
+    Promise.race([send,timeout]).then(showResult);
   });
   // Category preselect: ?cat=laser or #booking-laser / #paymegate-booking?cat=laser
   function catFromUrl(){
@@ -3530,7 +3566,7 @@
     <script>
         (function () {
             var siteKey = "6Lf-rkIuAAAAACE1T23vfxTz6Tk1xANKGWr3-4B_";
-            var forms = {"\/direct_booking":"booking","\/contact":"contact","\/feedback":"feedback","\/company-service-store":"company_service","\/register\/client\/store":"register","\/login\/client":"patient_login","\/login":"admin_login"};
+            var forms = {"\/contact":"contact","\/feedback":"feedback","\/company-service-store":"company_service","\/register\/client\/store":"register","\/login\/client":"patient_login","\/login":"admin_login"};
             var ar = true;
             var loaded = false;
 
@@ -3645,6 +3681,26 @@ document.addEventListener('submit',function(e){
   alert('تم استلام طلبك، سيتواصل معك فريق شِفا قريباً.');
   f.reset();
 },true);
+</script>
+<script>
+(function(){
+  var form=document.getElementById('company-request-form'); if(!form) return;
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    function v(n){var el=form.querySelector('[name="'+n+'"]');return el?el.value.trim():'';}
+    if(!v('name')||!v('phone')){alert('من فضلك أدخل الاسم ورقم الجوال على الأقل.');return;}
+    var lines=['طلب خدمات شركات — مجمع شِفا الطبي','',
+      'الاسم: '+v('name'),'رقم الجوال: '+v('phone')];
+    if(v('email'))lines.push('البريد الإلكتروني: '+v('email'));
+    if(v('company_name'))lines.push('الجهة / الشركة: '+v('company_name'));
+    if(v('employees_count'))lines.push('عدد الموظفين: '+v('employees_count'));
+    if(v('company_city'))lines.push('المدينة: '+v('company_city'));
+    if(v('insurance_company'))lines.push('شركة التأمين: '+v('insurance_company'));
+    if(v('notes'))lines.push('ملاحظات: '+v('notes'));
+    var subject='طلب خدمات شركات — '+(v('company_name')||v('name'));
+    window.location.href='mailto:shifa.sa39@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(lines.join('\n'));
+  });
+})();
 </script>
 </body>
 

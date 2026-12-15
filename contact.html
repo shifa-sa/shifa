@@ -3069,8 +3069,8 @@
                                                             <h2 class="rc-h2">أرسل لنا رسالة</h2>
                                 <p class="rc-h2-sub">اترك بياناتك وسنتواصل معك في أقرب وقت.</p>
 
-                                <form method="POST" action="#" id="rc-form" novalidate>
-                                    <input type="hidden" name="_token" value="uhsR7TszRShoqRZYtNJDpb3SCSk0Q96HmCWY7Ni8">                                    
+                                <form id="rc-form" novalidate>
+                                                                        
                                     <div class="rc-hp" aria-hidden="true">
                                         <label for="rc-website">Website</label>
                                         <input type="text" name="website" id="rc-website" tabindex="-1" autocomplete="off">
@@ -3402,7 +3402,7 @@
     <script>
         (function () {
             var siteKey = "6Lf-rkIuAAAAACE1T23vfxTz6Tk1xANKGWr3-4B_";
-            var forms = {"\/direct_booking":"booking","\/contact":"contact","\/feedback":"feedback","\/company-service-store":"company_service","\/register\/client\/store":"register","\/login\/client":"patient_login","\/login":"admin_login"};
+            var forms = {"\/contact":"contact","\/feedback":"feedback","\/company-service-store":"company_service","\/register\/client\/store":"register","\/login\/client":"patient_login","\/login":"admin_login"};
             var ar = true;
             var loaded = false;
 
@@ -3517,6 +3517,21 @@ document.addEventListener('submit',function(e){
   alert('تم استلام طلبك، سيتواصل معك فريق شِفا قريباً.');
   f.reset();
 },true);
+</script>
+<script>
+(function(){
+  var form=document.getElementById('rc-form'); if(!form) return;
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=(document.getElementById('rc-name')||{}).value||'';
+    var phone=(document.getElementById('rc-phone')||{}).value||'';
+    var content=(document.getElementById('rc-content')||{}).value||'';
+    if(!name.trim()||!phone.trim()||!content.trim()){var b=document.getElementById('rc-submit');if(b){b.disabled=false;var sp=b.querySelector('span');if(sp)sp.textContent='إرسال الرسالة';}alert('من فضلك أكمل الاسم ورقم الجوال ونص الرسالة.');return;}
+    var subject='رسالة من موقع مجمع شِفا الطبي — '+name.trim();
+    var body='الاسم: '+name.trim()+'\nرقم الجوال: '+phone.trim()+'\n\n'+content.trim();
+    window.location.href='mailto:shifa.sa39@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+  });
+})();
 </script>
 </body>
 

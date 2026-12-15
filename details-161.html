@@ -1094,43 +1094,14 @@
                         <aside class="sd-aside">
                             <div class="sd-card sd-form-card" id="sd-request">
                                 <h2>اطلب هذه الخدمة</h2>
-                                <p>اترك اسمك ورقم جوالك وسيتواصل معك فريق شِفا لتأكيد الطلب والموعد.</p>
+                                <p>اضغط الزر للانتقال لنموذج الحجز واختيار الخدمة وإتمام طلبك.</p>
 
                                 
                                 <div class="sd-form-service">
                                     <span>فحص المواد المخدِّرة</span>
                                                                     </div>
 
-                                <form action="https://shifa-sa.github.io/shifa/direct_booking" method="POST" novalidate>
-                                    <input type="hidden" name="_token" value="1Q2MZq5oz6s6XLFmWFD8A6Ta6LC3KUghkT7AhNPy">                                    <input type="hidden" name="service_id" value="161">
-                                    
-                                    <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true">
-                                        <label for="sd-website">Website</label>
-                                        <input type="text" id="sd-website" name="website" value="" tabindex="-1" autocomplete="off">
-                                    </div>
-
-                                    <div class="sd-field">
-                                        <label for="sd-name">الاسم</label>
-                                        <div class="sd-input">
-                                            <i class="bi bi-person"></i>
-                                            <input type="text" id="sd-name" name="name" value="" autocomplete="name"
-                                                class="form-control " placeholder="الاسم الكامل" required>
-                                        </div>
-                                                                            </div>
-
-                                    <div class="sd-field">
-                                        <label for="sd-phone">رقم الهاتف</label>
-                                        <div class="sd-input">
-                                            <i class="bi bi-phone"></i>
-                                            <input type="tel" id="sd-phone" name="phone" value="" autocomplete="tel" inputmode="tel" dir="ltr"
-                                                class="form-control " placeholder="05xxxxxxxx" required>
-                                        </div>
-                                                                            </div>
-
-                                    <button type="submit" class="sd-btn sd-btn-primary sd-submit">
-                                        <i class="bi bi-send"></i> ارسال الطلب                                    </button>
-                                    <p class="sd-note"><i class="bi bi-shield-lock-fill"></i> بياناتك سرية ولا تُستخدم إلا للتواصل معك.</p>
-                                </form>
+                                <a href="company.html#paymegate-booking" class="sd-btn sd-btn-primary sd-submit" style="display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none"><i class="bi bi-calendar-check"></i> الانتقال لنموذج الحجز</a><p class="sd-note"><i class="bi bi-shield-lock-fill"></i> بياناتك سرية ولا تُستخدم إلا للتواصل معك.</p>
                             </div>
 
                             <div class="sd-card sd-quick">
@@ -1369,7 +1340,7 @@
     <script>
         (function () {
             var siteKey = "6Lf-rkIuAAAAACE1T23vfxTz6Tk1xANKGWr3-4B_";
-            var forms = {"\/direct_booking":"booking","\/contact":"contact","\/feedback":"feedback","\/company-service-store":"company_service","\/register\/client\/store":"register","\/login\/client":"patient_login","\/login":"admin_login"};
+            var forms = {"\/contact":"contact","\/feedback":"feedback","\/company-service-store":"company_service","\/register\/client\/store":"register","\/login\/client":"patient_login","\/login":"admin_login"};
             var ar = true;
             var loaded = false;
 

@@ -2896,7 +2896,7 @@
                 <h1>مقالات طبية</h1>
                 <p>معلومات صحية موثوقة يراجعها الكادر الطبي في مجمع شِفا، تساعدك على فهم صحتك واتخاذ القرار الصحيح.</p>
 
-                <form action="#" method="get" class="bl-search" role="search">
+                <form class="bl-search" role="search" id="bl-search-form">
                     <i class="bi bi-search"></i>
                     <input type="search" name="word" value="" placeholder="
 البحث عن مقال" aria-label="البحث عن مقال">
@@ -3324,7 +3324,7 @@
     <script>
         (function () {
             var siteKey = "6Lf-rkIuAAAAACE1T23vfxTz6Tk1xANKGWr3-4B_";
-            var forms = {"\/direct_booking":"booking","\/contact":"contact","\/feedback":"feedback","\/company-service-store":"company_service","\/register\/client\/store":"register","\/login\/client":"patient_login","\/login":"admin_login"};
+            var forms = {"\/contact":"contact","\/feedback":"feedback","\/company-service-store":"company_service","\/register\/client\/store":"register","\/login\/client":"patient_login","\/login":"admin_login"};
             var ar = true;
             var loaded = false;
 
@@ -3439,6 +3439,29 @@ document.addEventListener('submit',function(e){
   alert('تم استلام طلبك، سيتواصل معك فريق شِفا قريباً.');
   f.reset();
 },true);
+</script>
+<script>
+(function(){
+  var form=document.getElementById('bl-search-form'); if(!form) return;
+  var input=form.querySelector('input[name="word"]');
+  var cards=Array.prototype.slice.call(document.querySelectorAll('.bl-card'));
+  var msg=document.createElement('p');
+  msg.id='bl-no-results'; msg.style.cssText='display:none;text-align:center;padding:2rem 1rem;color:#6b7280';
+  msg.textContent='لا توجد مقالات مطابقة لبحثك في هذه الصفحة.';
+  if(cards.length){var grid=cards[0].closest('.row'); if(grid&&grid.parentNode)grid.parentNode.appendChild(msg);}
+  function norm(t){return (t||'').replace(/[ً-ٰٟ]/g,'').replace(/إ|أ|آ/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').toLowerCase().trim();}
+  function run(){
+    var q=norm(input.value), shown=0;
+    cards.forEach(function(card){
+      var col=card.closest('[class*="col-"]')||card;
+      var hit=!q||norm(card.textContent).indexOf(q)>-1;
+      col.style.display=hit?'':'none'; if(hit)shown++;
+    });
+    msg.style.display=shown?'none':'block';
+  }
+  form.addEventListener('submit',function(e){e.preventDefault();run();});
+  input.addEventListener('input',run);
+})();
 </script>
 </body>
 
