@@ -7195,8 +7195,17 @@
 .pg-submit:hover{background:#009e81}
 .pg-note{color:#6b7280;margin:0 0 12px;font-size:14px;line-height:1.8}
 .pg-hint{text-align:center;color:#6b7280;margin-top:16px;font-size:15px}
+.pg-pay{margin:18px 0 6px;text-align:center;opacity:1!important;visibility:visible!important}
+.pg-pay-title{font-weight:800;color:#1f2937;font-size:16px;margin-bottom:10px}
+.pg-pay-badges{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;opacity:1!important;visibility:visible!important}
+.pg-badge{display:inline-flex;align-items:center;gap:6px;border:2px solid #dfe9e6;border-radius:12px;padding:10px 20px;font-size:18px;font-weight:800;background:#fff;color:#1f2937;box-shadow:0 2px 8px rgba(31,41,55,.08);line-height:1}
+.pg-badge-visa{font-style:italic;color:#1a1f71;letter-spacing:1px}
+.pg-badge-apple{background:#000;color:#fff;border-color:#000}
+.pg-datetime-row{display:flex;gap:10px;flex-wrap:wrap}
+.pg-datetime-row>div{flex:1;min-width:150px}
+.pg-date-note{color:#b45309;font-size:14px;font-weight:700;margin:8px 0 0;display:none}
 </style>
-<section id="paymegate-booking" dir="rtl" style="font-family:'Tajawal',Tahoma,Arial,sans-serif;background:#f5fdfb;padding:60px 20px">
+<section id="paymegate-booking" dir="rtl" style="scroll-margin-top:90px;font-family:'Tajawal',Tahoma,Arial,sans-serif;background:#f5fdfb;padding:60px 20px">
 <div class="pg-wrap">
 <div style="text-align:center;margin-bottom:8px">
       <span style="display:inline-block;background:#e4fdf6;color:#00785f;border-radius:50px;padding:3px 16px;font-weight:700;font-size:14px">حجز موعد</span>
@@ -7239,28 +7248,34 @@
 <button type="button" class="pg-card" data-pg-service="باقة سلامة الطفل" data-pg-price="296" data-pg-link="https://paymegate.com/checkout/8d2a278f-12a8-4694-bb4a-086427c6d3a9" aria-pressed="false"><div class="pg-card-name">باقة سلامة الطفل</div><div class="pg-card-price">296 ريال</div></button>
 </div>
 <p class="pg-hint" id="pg-hint">اختر خدمة من البطاقات بالأعلى لإكمال الحجز</p>
+<div class="pg-pay"><div class="pg-pay-title">طرق الدفع المتاحة</div>
+      <div class="pg-pay-badges" dir="ltr">
+        <span class="pg-badge pg-badge-visa">VISA</span>
+        <span class="pg-badge"><span style="color:#eb001b;font-size:22px">●</span><span style="color:#f79e1b;font-size:22px;margin-left:-12px">●</span> Mastercard</span>
+        <span class="pg-badge pg-badge-apple">Apple&nbsp;Pay</span>
+        <span class="pg-badge"><span><span style="color:#4285f4">G</span><span style="color:#ea4335">o</span><span style="color:#fbbc05">o</span><span style="color:#4285f4">g</span><span style="color:#34a853">l</span><span style="color:#ea4335">e</span></span>&nbsp;Pay</span>
+      </div></div>
 <div class="pg-fields" id="pg-fields">
       <div class="pg-sel-row"><span class="pg-sel-name" id="pg-sel-name"></span><span class="pg-sel-price" id="pg-sel-price"></span></div>
       <label class="pg-label" for="pg-name">الاسم الكامل</label>
       <input class="pg-input" id="pg-name" required autocomplete="name" placeholder="اكتب اسمك الكامل">
       <label class="pg-label" for="pg-phone">رقم الجوال</label>
       <input class="pg-input" id="pg-phone" required inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx">
-      <label class="pg-label">تاريخ الموعد المفضل</label>
-      <div class="pg-date-row">
-        <div style="flex:1"><label class="pg-label" for="pg-day" style="font-size:14px;margin-top:0">اليوم</label>
-        <select class="pg-input" id="pg-day" required><option value="">اليوم</option><option value="01">1</option><option value="02">2</option><option value="03">3</option><option value="04">4</option><option value="05">5</option><option value="06">6</option><option value="07">7</option><option value="08">8</option><option value="09">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option></select></div>
-        <div style="flex:1.4"><label class="pg-label" for="pg-month" style="font-size:14px;margin-top:0">الشهر</label>
-        <select class="pg-input" id="pg-month" required><option value="">الشهر</option><option value="01">1 - يناير</option><option value="02">2 - فبراير</option><option value="03">3 - مارس</option><option value="04">4 - أبريل</option><option value="05">5 - مايو</option><option value="06">6 - يونيو</option><option value="07">7 - يوليو</option><option value="08">8 - أغسطس</option><option value="09">9 - سبتمبر</option><option value="10">10 - أكتوبر</option><option value="11">11 - نوفمبر</option><option value="12">12 - ديسمبر</option></select></div>
-        <div style="flex:1"><label class="pg-label" for="pg-year" style="font-size:14px;margin-top:0">السنة</label>
-        <select class="pg-input" id="pg-year" required><option value="">السنة</option><option value="2026">2026</option><option value="2027">2027</option><option value="2028">2028</option></select></div>
+      <div class="pg-datetime-row">
+        <div><label class="pg-label" for="pg-date-select">يوم الموعد</label>
+        <select class="pg-input" id="pg-date-select" required><option value="">اختر اليوم</option></select></div>
+        <div><label class="pg-label" for="pg-time">الوقت المفضل</label>
+        <select class="pg-input" id="pg-time" required><option value="">اختر الوقت</option></select></div>
       </div>
+      <p class="pg-date-note" id="pg-date-note"></p>
       <input id="pg-date" type="hidden">
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 8px" dir="ltr">
-        <span style="border:1.5px solid #dfe9e6;border-radius:10px;padding:5px 14px;font-weight:800;font-style:italic;color:#1a1f71;background:#fff">VISA</span>
-        <span style="border:1.5px solid #dfe9e6;border-radius:10px;padding:5px 14px;font-weight:700;background:#fff"><span style="color:#eb001b">●</span><span style="color:#f79e1b;margin-left:-6px">●</span> Mastercard</span>
-        <span style="border:1.5px solid #dfe9e6;border-radius:10px;padding:5px 14px;font-weight:700;background:#000;color:#fff"> Apple Pay</span>
-        <span style="border:1.5px solid #dfe9e6;border-radius:10px;padding:5px 14px;font-weight:700;background:#fff"><span style="color:#4285f4">G</span> Pay</span>
-      </div>
+      <div class="pg-pay"><div class="pg-pay-title">طرق الدفع المتاحة</div>
+      <div class="pg-pay-badges" dir="ltr">
+        <span class="pg-badge pg-badge-visa">VISA</span>
+        <span class="pg-badge"><span style="color:#eb001b;font-size:22px">●</span><span style="color:#f79e1b;font-size:22px;margin-left:-12px">●</span> Mastercard</span>
+        <span class="pg-badge pg-badge-apple">Apple&nbsp;Pay</span>
+        <span class="pg-badge"><span><span style="color:#4285f4">G</span><span style="color:#ea4335">o</span><span style="color:#fbbc05">o</span><span style="color:#4285f4">g</span><span style="color:#34a853">l</span><span style="color:#ea4335">e</span></span>&nbsp;Pay</span>
+      </div></div>
       <p class="pg-note">الدفع آمن وبما يعادل السعر بالدولار. كشف الكارت الصحي شامل الضريبة، ورسوم بلدي 60 ريال على العميل.</p>
       <button type="submit" class="pg-submit">تأكيد الحجز والانتقال للدفع</button>
       <div id="pg-result" role="status" style="display:none;margin-top:16px;background:#e4fdf6;border:1px solid #c9f1e6;border-radius:14px;padding:14px 16px"></div>
@@ -7285,18 +7300,74 @@
     if(scroll)fields.scrollIntoView({behavior:'smooth',block:'nearest'});
   }
   cards.forEach(function(card){card.addEventListener('click',function(){selectCard(card,true);});});
+  // --- Date/time picker: next 30 days, Sat-Thu, slots 14:00-21:00 (site hours 2pm-10pm), Riyadh time, 2h lead ---
+  var PG_WEEKDAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+  var PG_MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  var PG_SLOTS=[14,15,16,17,18,19,20,21];
+  function pgRiyadhNow(){
+    var parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Riyadh',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
+    var o={};parts.forEach(function(x){o[x.type]=+x.value;});
+    return o; // {year,month,day,hour,minute} in Asia/Riyadh
+  }
+  function pgPad(n){return ('0'+n).slice(-2);}
+  function pgSlotsFor(isToday,now){
+    if(!isToday)return PG_SLOTS.slice();
+    var cutoff=now.hour*60+now.minute+120; // at least 2 hours ahead
+    return PG_SLOTS.filter(function(h){return h*60>=cutoff;});
+  }
+  function pgTimeLabel(h){
+    if(h===12)return '12:00 ظهرًا';
+    if(h<12)return h+':00 صباحًا';
+    if(h<18)return (h-12)+':00 عصرًا';
+    return (h-12)+':00 مساءً';
+  }
+  function pgBuildDates(){
+    var sel=document.getElementById('pg-date-select');
+    var note=document.getElementById('pg-date-note');
+    var now=pgRiyadhNow();
+    var todaySlots=pgSlotsFor(true,now);
+    sel.innerHTML='<option value="">اختر اليوم</option>';
+    var added=0,todaySkipped=false;
+    for(var i=0;i<30;i++){
+      var d=new Date(Date.UTC(now.year,now.month-1,now.day+i,12,0,0));
+      if(d.getUTCDay()===5)continue; // Friday closed
+      if(i===0&&todaySlots.length===0){todaySkipped=true;continue;}
+      var val=d.getUTCFullYear()+'-'+pgPad(d.getUTCMonth()+1)+'-'+pgPad(d.getUTCDate());
+      var label=PG_WEEKDAYS[d.getUTCDay()]+' '+d.getUTCDate()+' '+PG_MONTHS[d.getUTCMonth()]+' '+d.getUTCFullYear();
+      if(i===0)label+=' (اليوم)';
+      else if(i===1)label+=' (غدًا)';
+      var o=document.createElement('option');o.value=val;o.textContent=label;
+      o.setAttribute('data-today',i===0?'1':'0');
+      sel.appendChild(o);added++;
+    }
+    if(todaySkipped&&note){
+      note.textContent='انتهت مواعيد اليوم المتاحة، أول موعد متاح في الأيام التالية بالأسفل.';
+      note.style.display='block';
+    }
+    return added;
+  }
+  function pgBuildTimes(){
+    var dsel=document.getElementById('pg-date-select');
+    var tsel=document.getElementById('pg-time');
+    var opt=dsel.options[dsel.selectedIndex];
+    var isToday=!!(opt&&opt.getAttribute('data-today')==='1');
+    var slots=dsel.value?pgSlotsFor(isToday,pgRiyadhNow()):[];
+    tsel.innerHTML='<option value="">اختر الوقت</option>';
+    slots.forEach(function(h){
+      var o=document.createElement('option');
+      o.value=pgPad(h)+':00';o.textContent=pgTimeLabel(h);
+      tsel.appendChild(o);
+    });
+    syncDate();
+  }
   function syncDate(){
-    var d=document.getElementById('pg-day'),m=document.getElementById('pg-month'),y=document.getElementById('pg-year'),h=document.getElementById('pg-date');
-    h.value=(d.value&&m.value&&y.value)?(y.value+'-'+m.value+'-'+d.value):'';
+    var d=document.getElementById('pg-date-select'),t=document.getElementById('pg-time'),h=document.getElementById('pg-date');
+    h.value=(d.value&&t.value)?(d.value+' '+t.value):'';
     return h.value;
   }
-  ['pg-day','pg-month','pg-year'].forEach(function(id){document.getElementById(id).addEventListener('change',syncDate);});
-  // Keep the year list current instead of hard-coding years that go stale.
-  (function(){
-    var y=document.getElementById('pg-year'),now=new Date().getFullYear();
-    y.innerHTML='<option value="">السنة</option>';
-    for(var i=0;i<3;i++){var o=document.createElement('option');o.value=String(now+i);o.textContent=String(now+i);y.appendChild(o);}
-  })();
+  pgBuildDates();
+  document.getElementById('pg-date-select').addEventListener('change',pgBuildTimes);
+  document.getElementById('pg-time').addEventListener('change',syncDate);
   var submitting=false;
   form.addEventListener('submit',function(e){
     e.preventDefault();
@@ -7308,15 +7379,18 @@
     if(name.length<3){alert('من فضلك اكتب الاسم الكامل.');document.getElementById('pg-name').focus();return;}
     if(!/^(?:\+?966|0)?5\d{8}$/.test(phone)){alert('من فضلك اكتب رقم جوال سعودي صحيح يبدأ بـ 05 ويتكون من 10 أرقام.');document.getElementById('pg-phone').focus();return;}
     var dateStr=syncDate();
-    if(!dateStr){alert('من فضلك اختر تاريخ الموعد: اليوم والشهر والسنة.');return;}
-    var parts=dateStr.split('-'),yy=+parts[0],mm=+parts[1],dd=+parts[2];
-    var chosen=new Date(yy,mm-1,dd);
-    if(chosen.getFullYear()!==yy||chosen.getMonth()!==mm-1||chosen.getDate()!==dd){
-      alert('التاريخ المختار غير موجود، من فضلك راجع اليوم والشهر.');return;
+    if(!dateStr){alert('من فضلك اختر يوم الموعد والوقت المفضل.');return;}
+    // Re-check against Riyadh time in case the page sat open: no past, no Friday, 2h lead.
+    var dp=dateStr.split(' ')[0].split('-'),tp=dateStr.split(' ')[1].split(':');
+    var chosenDay=new Date(Date.UTC(+dp[0],+dp[1]-1,+dp[2],12,0,0));
+    if(chosenDay.getUTCDay()===5){alert('المجمع مغلق يوم الجمعة، من فضلك اختر يومًا آخر من السبت إلى الخميس.');return;}
+    var rNow=pgRiyadhNow();
+    var chosenMin=Date.UTC(+dp[0],+dp[1]-1,+dp[2],+tp[0],+tp[1])/60000;
+    var nowMin=Date.UTC(rNow.year,rNow.month-1,rNow.day,rNow.hour,rNow.minute)/60000;
+    if(chosenMin<nowMin+120){
+      alert('الموعد المختار لم يعد متاحًا، من فضلك اختر وقتًا بعد ساعتين على الأقل من الآن أو يومًا تاليًا.');
+      pgBuildDates();pgBuildTimes();return;
     }
-    var today=new Date();today.setHours(0,0,0,0);
-    if(chosen<today){alert('تاريخ الموعد لا يمكن أن يكون في الماضي، من فضلك اختر اليوم أو تاريخًا بعده.');return;}
-    if(chosen.getDay()===5){alert('المجمع مغلق يوم الجمعة، من فضلك اختر يومًا آخر من السبت إلى الخميس.');return;}
     submitting=true;
     var btn=form.querySelector('.pg-submit');
     if(btn){btn.disabled=true;btn.textContent='جارٍ تجهيز الحجز…';}
@@ -7613,20 +7687,6 @@
     </script>
 
 
-<script>
-(function(){
-  var d=document.getElementById('pg-day'),m=document.getElementById('pg-month'),
-      y=document.getElementById('pg-year'),h=document.getElementById('pg-date');
-  if(!d||!m||!y||!h)return;
-  function sync(){h.value=(d.value&&m.value&&y.value)?(y.value+'-'+m.value+'-'+d.value):'';}
-  [d,m,y].forEach(function(s){s.addEventListener('change',sync);});
-  var f=document.getElementById('pg-booking');
-  if(f)f.addEventListener('submit',function(e){
-    sync();
-    if(!h.value){e.preventDefault();e.stopImmediatePropagation();alert('من فضلك اختر تاريخ الموعد: اليوم والشهر والسنة.');}
-  },true);
-})();
-</script>
 </body>
 
 </html>
